@@ -74,11 +74,11 @@ Hardware Testing:
          
          Four hardware experiments are included:
          
-         Test	Description	Recorded received data
-         1	CPU-driven SPI loopback	ASCII ‘9’
-         2	Single-descriptor GDMA transfer	1–5
-         3	Chained GDMA descriptor transfer	1–15
-         4	Core-pinned CPU and DMA transactions	ASCII ‘9’ and 1–5
+         Test	
+         1	CPU-driven SPI loopback	
+         2	Single-descriptor GDMA transfer	
+         3	Chained GDMA descriptor transfer	
+         4	Core-pinned CPU and DMA transactions	
          
          Raw serial output, register states, descriptor addresses and received data are available in TEST_RESULTS.txt.
 
