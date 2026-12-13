@@ -4,7 +4,7 @@
 
  * Uncomment one test block at a time to run the desired experiment.
 
- * See TEST_RESULTS.txt for recorded hardware output.
+ * See test_results.txt for recorded hardware output.
 
  */
 
