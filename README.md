@@ -41,14 +41,15 @@ Project Structure:
          ├── README.md
          ├── test_results.txt
          ├── .gitignore
-         ├── CMakeLists.txt
          ├── platformio.ini
          ├── include/
          │   └── SPI.h
          └── src/
              ├── SPI_main.c
              ├── SPI.c
+             ├── CMakeLists.txt
              └── SPI_DMA.c
+             
          
          * SPI.h — Register definitions, DMA descriptor structures and function declarations.
          * SPI.c — CPU-driven SPI, single-descriptor DMA and core-pinned task implementations.
