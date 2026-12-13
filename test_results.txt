@@ -1,0 +1,118 @@
+============HARDWARE TEST RESULTS=============
+
+
+TEST 1 - CPU:
+    RX char = 9
+    I (2274) main_task: Returned from app_main()
+
+
+
+TEST 2 - GDMA once:
+    SPI DMA init...
+    IN_PERI_SEL = 00000000
+    OUT_PERI_SEL = 00000000
+    Preparing descriptors...
+    Starting transaction...
+    &tx_desc = 3fc951f0
+    &rx_desc = 3fc951e0
+    OUT before START = 00800000
+    OUT after START = 000951f0
+    step 10 done 
+    IN before START = 01100000
+    IN after START = 011951e0
+    step 11 done 
+    step 12 done 
+    step 13 done 
+    step 15 done 
+    USER   = 980000c1
+    MSLEN  = 00000027
+    IN_STATE before = 000151e0
+    OUT_STATE before = 000151f0
+    CMD=00000000
+    IN_STATE after = 000151e0
+    OUT_STATE after = 000151f0
+    DMA_CONF=18000003
+    DMA_INT_ST=00001000
+    GDMA_IN_INT_ST_CH0_REG=00000002
+    step 16 done 
+    TX DW0=c0005005
+    TX DW1=3fc951d8
+    RX DW0=c0005005
+    RX DW1=3fc951d0
+    OUT_INT_ST AAAAAA = 00000008
+    IN_INT_ST  AAAAAA= 00000002
+    SPI_DMA_INT_ST AAAAAA= 00001000
+    DMA complete
+    1
+    2
+    3
+    4
+    5
+    Finished.
+    I (2325) main_task: Returned from app_main()
+
+
+
+
+TEST 3 - GDMA chained:
+    SPI DMA init...
+    IN_PERI_SEL = 00000000
+    OUT_PERI_SEL = 00000000
+    Preparing descriptors...
+    Starting transaction...
+    &tx_desc = 3fc95220
+    &rx_desc = 3fc95250
+    OUT before START = 00800000
+    OUT after START = 00095220
+    step 10 done 
+    IN before START = 01100000
+    IN after START = 01195250
+    step 11 done 
+    step 12 done 
+    step 13 done 
+    step 15 done 
+    USER   = 980000c1
+    MSLEN  = 00000027
+    IN_STATE before = 00015230
+    OUT_STATE before = 00015200
+    CMD=00000000
+    IN_STATE after = 00015230
+    OUT_STATE after = 00015200
+    DMA_CONF=18000003
+    DMA_INT_ST=00001000
+    GDMA_IN_INT_ST_CH0_REG=00000002
+    step 16 done 
+    TX DW0=c0005005
+    TX DW1=3fc951f8
+    RX DW0=c0005005
+    RX DW1=3fc951e0
+    OUT_INT_ST AAAAAA = 00000008
+    IN_INT_ST  AAAAAA= 00000002
+    SPI_DMA_INT_ST AAAAAA= 00001000
+    DMA complete
+    1
+    2
+    3
+    4
+    5
+    6
+    7
+    8
+    9
+    10
+    11
+    12
+    13
+    14
+    15
+    Finished.
+    I (2335) main_task: Returned from app_main()
+
+
+
+
+TEST 4 - dual core test:
+
+
+
+
