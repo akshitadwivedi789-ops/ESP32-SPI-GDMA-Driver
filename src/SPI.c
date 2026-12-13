@@ -86,14 +86,14 @@ esp_err_t SPI_CPU_transferBuffer(void){
 
 
 uint32_t SPI_CPU_Transaction(void){
-    SPI_CMD_REG |= (1 << 24); // enable!!!
+    SPI_CMD_REG |= (1 << 24); // Initiate SPI transaction
 
-    //wait for some random bit
+    // Wait for the SPI transaction to complete
     while(SPI_CMD_REG & (1 << 24)){
 
     }
 
-    //get value from slave
+   // Read received data from the SPI buffer
     uint32_t value =  SPI_W0_REG;
 
     return value;
@@ -119,9 +119,6 @@ uint32_t SPI_CPU_Transaction(void){
 
 
 
-// static gdma_desc_t tx_desc __attribute__((aligned(16)));
-// static gdma_desc_t rx_desc __attribute__((aligned(16)));
-
 static gdma_desc_t tx_desc 
 __attribute__((aligned(16), section(".dram0.data")));
 
@@ -134,12 +131,6 @@ static uint8_t tx_data[] __attribute__((aligned(4), section(".dram0.data"))) = {
 
 static uint8_t rx_data[5] __attribute__((aligned(4), section(".dram0.data")));
 
-
-// uint8_t tx_data[] = {
-//     1, 2, 3, 4, 5
-// };
-
-// uint8_t rx_data[5] = {0};
 
 
 
@@ -208,12 +199,12 @@ esp_err_t SPI2_DMA_init(void){
     SPI_MS_DLEN_REG |= (39 << 0); // 40 bits
 
 
-    //step 6, i think we are meant to miss 5 like we did last time cuz the slave device is the master device
+    // Step 6: Configure SPI clock polarity and phase
     SPI_MISC_REG &= ~(1 << 29); // SPI_CK_IDLE_EDGE low when SP-SPI2 is in idle
     SPI_USER_REG2 &= ~(1 << 9); // SPI_CK_OUT_EDGE 
 
 
-    //hahaha another step bonus i had to add
+    // Enable SPI DMA transmit and receive channels
     SPI_DMA_CONF_REG |= (1 << 28); //SPI_DMA_TX_ENA_BIT
     SPI_DMA_CONF_REG |= (1 << 27); //SPI_DMA_RX_ENA_BIT
 
@@ -233,7 +224,7 @@ esp_err_t SPI2_DMA_init(void){
 esp_err_t SPI_DMA_transferBuffer(void){
 
     //step 7 and step 8 and step 9 
-    //lowkey gonna start crying in a second. wth is this. who documented this so bad
+    // Initialise GDMA transmit and receive descriptors
 
     tx_desc.dw0 = 0;
     tx_desc.dw0 |= (1 << GDMA_OWNER_BIT);
@@ -317,7 +308,7 @@ esp_err_t SPI_DMA_Transaction(void){
 
     printf("step 13 done \n");
 
-    //step 14 skip cuz its a loopback test
+   // Step 14 omitted for loopback testing
 
     //step 15
     SPI_DMA_CONF_REG |= (1 << 31); // reset by setting SPI_DMA_AFIFO_RST 
@@ -337,7 +328,7 @@ esp_err_t SPI_DMA_Transaction(void){
 
 
 
-    // SPI_W0_REG = 0xA5A5A5A5;
+   
 
     SPI_CMD_REG |= (1 << 24); // start this DMA-controlled transfer -> SPI_USR
     printf("CMD=%08lx\n", SPI_CMD_REG);
@@ -362,7 +353,7 @@ esp_err_t SPI_DMA_Transaction(void){
 
 
 
-    //step 17 AT LAST
+    // Step 17: Poll for DMA completion
 
    uint32_t timeout = 10000000;
 
@@ -383,11 +374,10 @@ esp_err_t SPI_DMA_Transaction(void){
             break;
         }
     }
-
-
-    printf("OUT_INT_ST AAAAAA = %08lx\n", GDMA_OUT_INT_ST_CH0_REG);
-    printf("IN_INT_ST  AAAAAA= %08lx\n", GDMA_IN_INT_ST_CH0_REG);
-    printf("SPI_DMA_INT_ST AAAAAA= %08lx\n", SPI_DMA_INT_ST_REG);
+        
+    printf("OUT_INT_ST = %08lx\n", GDMA_OUT_INT_ST_CH0_REG);
+    printf("IN_INT_ST = %08lx\n", GDMA_IN_INT_ST_CH0_REG);
+    printf("SPI_DMA_INT_ST = %08lx\n", SPI_DMA_INT_ST_REG);
 
 
     
@@ -406,7 +396,7 @@ esp_err_t SPI_DMA_Transaction(void){
 
 
 void SPI_core0(void *pvParameters){
-    //test1
+    //test1, CPU-driven SPI loopback test
     vTaskDelay(pdMS_TO_TICKS(3000));
     SPI2_CPU_init();
 
@@ -418,12 +408,12 @@ void SPI_core0(void *pvParameters){
      vTaskDelete(NULL);
 
 
-    //test2
-    // vTaskDelay(pdMS_TO_TICKS(3000));
+  
 
 }
 
 void SPI_core1(void *pvParameters){
+    //test 1, DMA test
     vTaskDelay(pdMS_TO_TICKS(6000));
 
     printf("SPI DMA init...\n");
