@@ -55,7 +55,7 @@ Project Structure:
          * SPI.c — CPU-driven SPI, single-descriptor DMA and core-pinned task implementations.
          * SPI_DMA.c — Chained DMA descriptor implementation.
          * SPI_main.c — Hardware test application.
-         * TEST_RESULTS.txt — Recorded serial output from hardware experiments.
+         * test_results.txt — Recorded serial output from hardware experiments.
          * platformio.ini — PlatformIO project configuration.
 
 DMA Descriptor Architecture:
