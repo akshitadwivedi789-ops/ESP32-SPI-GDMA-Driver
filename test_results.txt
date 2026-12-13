@@ -39,9 +39,9 @@ TEST 2 - GDMA once:
     TX DW1=3fc951d8
     RX DW0=c0005005
     RX DW1=3fc951d0
-    OUT_INT_ST AAAAAA = 00000008
-    IN_INT_ST  AAAAAA= 00000002
-    SPI_DMA_INT_ST AAAAAA= 00001000
+    OUT_INT_ST = 00000008
+    IN_INT_ST = 00000002
+    SPI_DMA_INT_ST = 00001000
     DMA complete
     1
     2
@@ -50,6 +50,7 @@ TEST 2 - GDMA once:
     5
     Finished.
     I (2325) main_task: Returned from app_main()
+
 
 
 
@@ -86,9 +87,9 @@ TEST 3 - GDMA chained:
     TX DW1=3fc951f8
     RX DW0=c0005005
     RX DW1=3fc951e0
-    OUT_INT_ST AAAAAA = 00000008
-    IN_INT_ST  AAAAAA= 00000002
-    SPI_DMA_INT_ST AAAAAA= 00001000
+    OUT_INT_ST = 00000008
+    IN_INT_ST = 00000002
+    SPI_DMA_INT_ST = 00001000
     DMA complete
     1
     2
@@ -106,13 +107,12 @@ TEST 3 - GDMA chained:
     14
     15
     Finished.
-    I (2335) main_task: Returned from app_main()
+    I (2325) main_task: Returned from app_main()
 
 
 
 
 TEST 4 - dual core test:
-
     RX char = 9
     SPI DMA init...
     IN_PERI_SEL = 00000000
@@ -145,9 +145,9 @@ TEST 4 - dual core test:
     TX DW1=3fc951d8
     RX DW0=c0005005
     RX DW1=3fc951d0
-    OUT_INT_ST AAAAAA = 00000008
-    IN_INT_ST  AAAAAA= 00000002
-    SPI_DMA_INT_ST AAAAAA= 00001000
+    OUT_INT_ST = 00000008
+    IN_INT_ST = 00000002
+    SPI_DMA_INT_ST = 00001000
     DMA complete
     1
     2
@@ -155,12 +155,3 @@ TEST 4 - dual core test:
     4
     5
     Finished.
-
-
-
-
-
-
-
-
-
