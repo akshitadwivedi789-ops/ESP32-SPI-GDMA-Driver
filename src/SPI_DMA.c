@@ -23,7 +23,7 @@ __attribute__((aligned(16), section(".dram0.data")));
 
 
 
-//chain these descriptors 
+// Transmit buffers for the descriptor chain
 static uint8_t tx_data0[] __attribute__((aligned(4), section(".dram0.data"))) = {
     1, 2, 3, 4, 5
 };
@@ -113,12 +113,12 @@ esp_err_t SPI2_DMA_chain_init(void){
     SPI_MS_DLEN_REG |= (39 << 0); // 40 bits 
 
 
-    //step 6, i think we are meant to miss 5 like we did last time cuz the slave device is the master device
+    // Step 6: Configure SPI clock polarity and phase
     SPI_MISC_REG &= ~(1 << 29); // SPI_CK_IDLE_EDGE low when SP-SPI2 is in idle
     SPI_USER_REG2 &= ~(1 << 9); // SPI_CK_OUT_EDGE 
 
 
-    //hahaha another step bonus i had to add
+    // Enable SPI DMA transmit and receive channels
     SPI_DMA_CONF_REG |= (1 << 28); //SPI_DMA_TX_ENA_BIT
     SPI_DMA_CONF_REG |= (1 << 27); //SPI_DMA_RX_ENA_BIT
 
@@ -138,9 +138,9 @@ esp_err_t SPI2_DMA_chain_init(void){
 esp_err_t SPI_DMA_chain_transferBuffer(void){
 
     //step 7 and step 8 and step 9 
-    //lowkey gonna start crying in a second. wth is this. who documented this so bad
+    // Initialise and link GDMA descriptors
 
-    //DESCRIPTOR 0
+    //transmit DESCRIPTOR 0
     desc0.dw0 = 0;
     desc0.dw0 |= (1 << GDMA_OWNER_BIT);
     desc0.dw0 |= (1 << GDMA_SUC_EOF_BIT);
@@ -156,7 +156,7 @@ esp_err_t SPI_DMA_chain_transferBuffer(void){
 
 
 
-    //DESCRIPTOR 1 
+    //transmit DESCRIPTOR 1 
     desc1.dw0 = 0;
     desc1.dw0 |= (1 << GDMA_OWNER_BIT);
     desc1.dw0 |= (1 << GDMA_SUC_EOF_BIT);
@@ -171,7 +171,7 @@ esp_err_t SPI_DMA_chain_transferBuffer(void){
     desc1.dw2 = (uint32_t)&desc2;
 
 
-    //DESCRIPTOR 2
+    //transmit DESCRIPTOR 2
     desc2.dw0 = 0;
     desc2.dw0 |= (1 << GDMA_OWNER_BIT);
     desc2.dw0 |= (1 << GDMA_SUC_EOF_BIT);
@@ -287,7 +287,7 @@ esp_err_t SPI_DMA_chain_Transaction(void){
 
     printf("step 13 done \n");
 
-    //step 14 skip cuz its a loopback test
+    // Step 14 omitted for loopback testing
 
     //step 15
     SPI_DMA_CONF_REG |= (1 << 31); // reset by setting SPI_DMA_AFIFO_RST 
@@ -307,7 +307,7 @@ esp_err_t SPI_DMA_chain_Transaction(void){
 
 
 
-    // SPI_W0_REG = 0xA5A5A5A5;
+    
 
     SPI_CMD_REG |= (1 << 24); // start this DMA-controlled transfer -> SPI_USR
     printf("CMD=%08lx\n", SPI_CMD_REG);
@@ -315,9 +315,9 @@ esp_err_t SPI_DMA_chain_Transaction(void){
     printf("IN_STATE after = %08lx\n", GDMA_IN_STATE_CH0_REG);
     printf("OUT_STATE after = %08lx\n", GDMA_OUT_STATE_CH0_REG);
     
-    // printf("OUT_DSCR_ADDR = %08lx\n", GDMA_OUT_STATE_CH0_REG & 0x3FFFF);
+    
     printf("DMA_CONF=%08lx\n", SPI_DMA_CONF_REG);
-    // printf("STATUS=%08lx\n", SPI_STATUS_REG);
+   
     printf("DMA_INT_ST=%08lx\n", SPI_DMA_INT_ST_REG);
     printf("GDMA_IN_INT_ST_CH0_REG=%08lx\n", GDMA_IN_INT_ST_CH0_REG);
    
@@ -332,7 +332,7 @@ esp_err_t SPI_DMA_chain_Transaction(void){
 
 
 
-    //step 17 AT LAST
+    // Step 17: Poll for DMA completion
 
    uint32_t timeout = 10000000;
 
@@ -346,10 +346,10 @@ esp_err_t SPI_DMA_chain_Transaction(void){
         }
     }
 
-
-    printf("OUT_INT_ST AAAAAA = %08lx\n", GDMA_OUT_INT_ST_CH0_REG);
-    printf("IN_INT_ST  AAAAAA= %08lx\n", GDMA_IN_INT_ST_CH0_REG);
-    printf("SPI_DMA_INT_ST AAAAAA= %08lx\n", SPI_DMA_INT_ST_REG);
+    
+    printf("OUT_INT_ST = %08lx\n", GDMA_OUT_INT_ST_CH0_REG);
+    printf("IN_INT_ST = %08lx\n", GDMA_IN_INT_ST_CH0_REG);
+    printf("SPI_DMA_INT_ST = %08lx\n", SPI_DMA_INT_ST_REG);
 
 
     
