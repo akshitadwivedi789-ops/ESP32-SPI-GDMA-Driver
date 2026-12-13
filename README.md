@@ -39,7 +39,7 @@ Project Structure:
          
          ESP32-SPI-GDMA-Driver/
          ├── README.md
-         ├── TEST_RESULTS.txt
+         ├── test_results.txt
          ├── .gitignore
          ├── CMakeLists.txt
          ├── platformio.ini
